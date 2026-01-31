@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PW Login</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#1a4fd8,#4f7cff);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.box{
+  background:white;
+  width:320px;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.box h2{
+  text-align:center;
+  color:#1a4fd8;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  background:#1a4fd8;
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+}
+
+button:hover{
+  background:#143db3;
+}
+
+#msg{
+  text-align:center;
+  margin-top:10px;
+  color:red;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>PW Login</h2>
+  <input id="u" placeholder="Username">
+  <input id="p" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <p id="msg"></p>
+</div>
+
+<script>
+function login(){
+let u=document.getElementById("u").value;
+let p=document.getElementById("p").value;
+
+if(u==="admin" && p==="admin123"){
+ location.href="admin.html";
+}
+else if(u==="SHUBHAM@25022010" && p==="25022010"){
+ location.href="exams.html";
+}
+else{
+ document.getElementById("msg").innerText="Invalid login details";
+}
+}
+</script>
+
+</body>
+</html>

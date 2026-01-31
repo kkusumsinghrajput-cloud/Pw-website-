@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PW Admin</title>
+<style>
+body{
+  font-family:Arial;
+  background:#eaf0ff;
+  padding:20px;
+}
+
+h2{
+  color:#1a4fd8;
+}
+
+input,button{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  margin:5px 0;
+}
+
+button{
+  background:#1a4fd8;
+  color:white;
+  border:none;
+}
+
+.card{
+  background:white;
+  padding:15px;
+  margin-top:10px;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+<body>
+
+<h2>🛠️ PW Admin Panel</h2>
+
+<input id="name" placeholder="Exam Name"><br>
+<input id="date" type="date"><br>
+<button onclick="addExam()">Add Exam</button>
+
+<div id="list"></div>
+
+<script>
+let exams = JSON.parse(localStorage.getItem("exams")) || [];
+
+function addExam(){
+ let name=document.getElementById("name").value;
+ let date=document.getElementById("date").value;
+ exams.push({name,date});
+ localStorage.setItem("exams",JSON.stringify(exams));
+ show();
+}
+
+function del(i){
+ exams.splice(i,1);
+ localStorage.setItem("exams",JSON.stringify(exams));
+ show();
+}
+
+function show(){
+ let html="";
+ exams.forEach((e,i)=>{
+  html+=`<div class="card">
+  <b>${e.name}</b><br>
+  📅 ${e.date}<br><br>
+  <button onclick="del(${i})">Delete</button>
+  </div>`;
+ });
+ document.getElementById("list").innerHTML=html;
+}
+show();
+</script>
+
+</body>
+</html>

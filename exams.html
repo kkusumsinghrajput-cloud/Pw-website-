@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PW Tests</title>
+<style>
+body{
+  font-family:Arial;
+  background:#eaf0ff;
+  padding:20px;
+}
+
+h2{ color:#1a4fd8; }
+
+.card{
+  background:white;
+  padding:18px;
+  margin-bottom:12px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.12);
+}
+
+/* NEXT popup */
+#nextPopup{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#1a4fd8;
+  color:white;
+  padding:12px 25px;
+  border-radius:30px;
+  display:none;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+#nextPopup button{
+  background:white;
+  color:#1a4fd8;
+  border:none;
+  padding:8px 18px;
+  border-radius:20px;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<h2>📘 PW Real Test Schedule</h2>
+<div id="exams"></div>
+
+<!-- NEXT POPUP -->
+<div id="nextPopup">
+  Ready for next step?
+  <button onclick="goNext()">NEXT</button>
+</div>
+
+<script>
+let exams = JSON.parse(localStorage.getItem("exams")) || [];
+let box=document.getElementById("exams");
+
+function countdown(date){
+ let d=new Date(date)-new Date();
+ let days=Math.floor(d/(1000*60*60*24));
+ return days>=0 ? "⏳ "+days+" days left" : "❌ Exam Over";
+}
+
+exams.forEach(e=>{
+ box.innerHTML+=`
+ <div class="card">
+ <b>${e.name}</b><br><br>
+ 📅 ${e.date}<br>
+ ${countdown(e.date)}
+ </div>`;
+});
+
+// show popup when scrolled bottom
+window.onscroll=function(){
+ if((window.innerHeight + window.scrollY) >= document.body.offsetHeight){
+   document.getElementById("nextPopup").style.display="block";
+ }
+}
+
+function goNext(){
+ location.href="admit.html";
+}
+</script>
+
+</body>
+</html>
